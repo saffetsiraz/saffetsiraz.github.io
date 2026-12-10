@@ -1,0 +1,56 @@
+name: Preview build
+
+# Builds the site with the same builder GitHub Pages uses, on every branch except main
+# (main is published by GitHub Pages itself), checks that nothing important is missing,
+# and uploads the built site as the "site" artifact. See README.md.
+on:
+  push:
+    branches-ignore:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build with Jekyll like GitHub Pages
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+
+      - name: Check the build
+        run: |
+          set -eu
+          cmp app-ads.txt _site/app-ads.txt
+          test -f _site/google9e47a646460da0c1.html
+          test -f _site/404.html
+          test -f _site/sitemap.xml
+          test -f _site/index.html
+          test -f _site/tr/index.html
+          for id in nohesitation hardwarestore eggcremental woodclicker vacuumblocks mergebuddies blockzen parkingorder; do
+            for page in "_site/$id/index.html" "_site/tr/$id/index.html"; do
+              test -f "$page"
+              grep -q "/assets/img/games/$id/og.jpg" "$page" || { echo "$page does not show $id"; exit 1; }
+            done
+          done
+          for id in vacuumblocks mergebuddies blockzen parkingorder; do
+            test -f "_site/$id/privacypolicy/index.html"
+            test -f "_site/$id/termsofservice/index.html"
+          done
+          if grep -rlE "Liquid (syntax )?error" _site; then exit 1; fi
+          if grep -rlE "\{\{|\{%" _site --include=*.html; then echo "Unrendered Liquid in the files above"; exit 1; fi
+          if grep -q google9e47a646460da0c1 _site/sitemap.xml; then echo "The verification file is in the sitemap"; exit 1; fi
+          if test -e _site/assets/css/style.css; then echo "::warning::The Primer theme stylesheet is still generated"; fi
+          echo "All checks passed"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: site
+          path: _site
+          retention-days: 7

@@ -1,0 +1,23 @@
+{%- assign g = include.game -%}
+{%- assign gt = g[lang] -%}
+<article class="m-card reveal" style="--accent: {{ g.accent }}">
+  <div class="m-card-art" aria-hidden="true">
+    <div class="phone"><img src="/assets/img/games/{{ g.id }}/shot-1-sm.webp" width="360" height="640" alt="" loading="lazy" decoding="async"></div>
+  </div>
+  <div class="m-card-body">
+    <img class="app-icon" src="/assets/img/games/{{ g.id }}/icon.webp" width="256" height="256" alt="" loading="lazy" decoding="async">
+    <h3 class="card-title"><a href="{{ prefix }}/{{ g.id }}/" lang="en">{{ g.title }}</a></h3>
+    <p>{{ gt.summary }}</p>
+    <ul class="tags" aria-label="{{ t.game.genre }}">
+      {%- for genre in gt.genres limit: 3 %}
+      <li>{{ genre }}</li>
+      {%- endfor %}
+    </ul>
+    <div class="card-actions">
+      {% include store-button.html game=g context=include.context size="sm" %}
+    </div>
+    {%- if g.policies %}
+    <p class="legal-links"><a href="/{{ g.id }}/privacypolicy/">{{ t.game.privacy }}</a> · <a href="/{{ g.id }}/termsofservice/">{{ t.game.terms }}</a>{{ t.support.english_only }}</p>
+    {%- endif %}
+  </div>
+</article>

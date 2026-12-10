@@ -1,0 +1,141 @@
+---
+layout: default
+---
+{%- include context.html -%}
+{%- assign gt = game[lang] -%}
+{%- assign img = "/assets/img/games/" | append: game.id -%}
+{%- if game.platform == "pc" -%}
+  {%- assign section_label = t.nav.pc -%}
+  {%- assign platform_label = t.game.platform_pc -%}
+  {%- assign platform_icon = "monitor" -%}
+{%- else -%}
+  {%- assign section_label = t.nav.mobile -%}
+  {%- assign platform_label = t.game.platform_mobile -%}
+  {%- assign platform_icon = "phone" -%}
+{%- endif -%}
+
+<section class="g-hero g-{{ game.platform }}" style="--accent: {{ game.accent }}" aria-labelledby="game-title">
+  {%- if game.platform == "pc" %}
+  {%- assign hero_img = img | append: "/shot-" | append: game.hero %}
+  <div class="g-hero-media">
+    <img src="{{ hero_img }}.webp" srcset="{{ hero_img }}-sm.webp 800w, {{ hero_img }}.webp 1600w" sizes="100vw" width="1600" height="900" alt="" fetchpriority="high" decoding="async">
+  </div>
+  {%- endif %}
+  <div class="wrap g-hero-inner">
+    <div class="g-hero-copy">
+      <nav class="crumbs" aria-label="{{ t.game.breadcrumb }}">
+        <a href="{{ home_url }}">Lucuxis</a><span aria-hidden="true">/</span>
+        <a href="{{ home_url }}#{{ game.platform }}">{{ section_label }}</a><span aria-hidden="true">/</span>
+        <span aria-current="page" lang="en">{{ game.short_title }}</span>
+      </nav>
+      {%- if game.platform == "mobile" %}
+      <img class="g-icon" src="{{ img }}/icon-512.webp" width="512" height="512" alt="" decoding="async">
+      {%- endif %}
+      <p class="kicker no-line"><svg class="ic" aria-hidden="true"><use href="#i-{{ platform_icon }}"></use></svg>{{ platform_label }}</p>
+      <h1 class="display g-title" id="game-title" lang="en">{{ game.title }}</h1>
+      <p class="lead">{{ gt.tagline }}</p>
+      <div class="actions">
+        {% include store-button.html game=game context=game.id %}
+        {%- if game.youtube %}
+        {%- if game.youtube_kind == "gameplay" %}{% assign video_label = t.cta.gameplay %}{% else %}{% assign video_label = t.cta.trailer %}{% endif %}
+        <a class="btn btn-ghost" href="https://www.youtube.com/watch?v={{ game.youtube }}" data-youtube="{{ game.youtube }}" data-title="{{ game.title | escape }}"><svg class="ic" aria-hidden="true"><use href="#i-play"></use></svg><span>{{ video_label }}</span></a>
+        {%- elsif game.platform == "pc" %}
+        <a class="btn btn-ghost" href="{{ game.store_url }}"><svg class="ic" aria-hidden="true"><use href="#i-play"></use></svg><span>{{ t.cta.steam_videos }}</span></a>
+        {%- endif %}
+      </div>
+      <ul class="g-facts">
+        {%- if game.release %}
+        <li>{% if game.status == "coming_soon" %}{{ t.game.coming_soon }}{% else %}{{ t.game.out_now }} · {% include date.html date=game.release %}{% endif %}</li>
+        {%- endif %}
+        <li>{{ gt.genres | join: " · " }}</li>
+      </ul>
+    </div>
+    {%- if game.platform == "mobile" %}
+    <div class="g-phones" aria-hidden="true">
+      <div class="phone phone-side"><img src="{{ img }}/shot-2-sm.webp" width="360" height="640" alt="" decoding="async"></div>
+      <div class="phone phone-main"><img src="{{ img }}/shot-1.webp" width="720" height="1280" alt="" decoding="async"></div>
+      <div class="phone phone-side"><img src="{{ img }}/shot-3-sm.webp" width="360" height="640" alt="" decoding="async"></div>
+    </div>
+    {%- endif %}
+  </div>
+</section>
+
+<section class="section g-body" style="--accent: {{ game.accent }}">
+  <div class="wrap g-grid">
+    <div class="g-main">
+      {%- if game.youtube and game.platform == "pc" %}
+      {%- assign video_poster = img | append: "/shot-1.webp" %}
+      <div class="g-media reveal">{% include trailer.html game=game poster=video_poster %}</div>
+      {%- elsif game.promo %}
+      <div class="g-media reveal"><img src="{{ img }}/promo.webp" srcset="{{ img }}/promo-sm.webp 800w, {{ img }}/promo.webp 1600w" sizes="(min-width: 1100px) 760px, 100vw" width="1600" height="900" alt="" loading="lazy" decoding="async"></div>
+      {%- endif %}
+
+      <h2 class="h-sec">{{ t.game.about }}</h2>
+      <div class="g-text">
+        {%- for paragraph in gt.about %}
+        <p>{{ paragraph }}</p>
+        {%- endfor %}
+      </div>
+
+      <h2 class="h-sec">{{ t.game.features }}</h2>
+      <ul class="check-list">
+        {%- for feature in gt.features %}
+        <li>{% if feature.title %}<strong>{{ feature.title }}.</strong> {{ feature.text }}{% else %}{{ feature }}{% endif %}</li>
+        {%- endfor %}
+      </ul>
+
+      <h2 class="h-sec">{{ t.game.screenshots }}</h2>
+      {%- if game.platform == "pc" %}{% assign thumb_w = 800 %}{% assign thumb_h = 450 %}{% else %}{% assign thumb_w = 360 %}{% assign thumb_h = 640 %}{% endif %}
+      <div class="gallery gallery-{{ game.platform }}" data-gallery>
+        {%- for i in (1..game.shots) %}
+        <a class="shot" href="{{ img }}/shot-{{ i }}.webp"><img src="{{ img }}/shot-{{ i }}-sm.webp" width="{{ thumb_w }}" height="{{ thumb_h }}" alt="{{ game.title | escape }} {{ t.game.screenshot }} {{ i }}" loading="lazy" decoding="async"></a>
+        {%- endfor %}
+      </div>
+    </div>
+
+    <aside class="g-aside">
+      <div class="details-card">
+        <h2>{{ t.game.details }}</h2>
+        <dl>
+          <div><dt>{{ t.game.platform }}</dt><dd>{{ platform_label }}</dd></div>
+          {%- if game.release %}
+          <div><dt>{{ t.game.release }}</dt><dd>{% include date.html date=game.release %}</dd></div>
+          {%- endif %}
+          <div><dt>{{ t.game.genre }}</dt><dd>{{ gt.genres | join: ", " }}</dd></div>
+          {%- if game.modes %}
+          <div><dt>{{ t.game.modes }}</dt><dd>{% for mode in game.modes %}{{ t.game.mode[mode] }}{% unless forloop.last %}, {% endunless %}{% endfor %}</dd></div>
+          {%- endif %}
+          {%- if game.languages %}
+          <div><dt>{{ t.game.languages }}</dt><dd>{% if game.languages == 1 %}{{ t.game.english }}{% else %}{{ game.languages }} {{ t.game.languages_unit }}{% endif %}</dd></div>
+          {%- endif %}
+          {%- if game.gamepad %}
+          <div><dt>{{ t.game.controller }}</dt><dd>{{ t.game.gamepad }}</dd></div>
+          {%- endif %}
+          <div><dt>{{ t.game.price }}</dt><dd>{% if game.platform == "pc" %}{{ t.game.price_pc }}{% else %}{{ t.game.price_mobile }}{% endif %}</dd></div>
+        </dl>
+        {% include store-button.html game=game context=game.id block=true %}
+      </div>
+      {%- if game.policies %}
+      <div class="details-card">
+        <h2>{{ t.game.legal }}</h2>
+        <ul class="link-list">
+          <li><a href="/{{ game.id }}/privacypolicy/"><span>{{ t.game.privacy }}{{ t.support.english_only }}</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"></use></svg></a></li>
+          <li><a href="/{{ game.id }}/termsofservice/"><span>{{ t.game.terms }}{{ t.support.english_only }}</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"></use></svg></a></li>
+          <li><a href="mailto:{{ site.email }}"><span>{{ t.game.contact }}</span><svg class="ic" aria-hidden="true"><use href="#i-mail"></use></svg></a></li>
+        </ul>
+      </div>
+      {%- endif %}
+    </aside>
+  </div>
+</section>
+
+<section class="section more" aria-labelledby="more-title">
+  <div class="wrap">
+    <h2 class="display sub-title" id="more-title">{{ t.game.more }}</h2>
+    <div class="more-row">
+      {%- for item in site.data.games %}{% if item.id != game.id %}
+      {% include mini-card.html game=item %}
+      {%- endif %}{% endfor %}
+    </div>
+  </div>
+</section>

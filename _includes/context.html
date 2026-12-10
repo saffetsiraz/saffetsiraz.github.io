@@ -1,0 +1,53 @@
+{%- comment -%}
+  Works out what every layout needs: the language (from the folder, see _config.yml defaults),
+  the interface text `t`, the game this page belongs to (from the URL), and the same page in
+  the other language. Each layout includes this first, because Jekyll renders layouts one by one.
+{%- endcomment -%}
+{%- assign lang = page.lang | default: "en" -%}
+{%- assign t = site.data.i18n[lang] -%}
+{%- if lang == "tr" -%}
+  {%- assign prefix = "/tr" -%}
+  {%- assign home_url = "/tr/" -%}
+  {%- assign alt_lang = "en" -%}
+  {%- assign alt_prefix = "" -%}
+{%- else -%}
+  {%- assign prefix = "" -%}
+  {%- assign home_url = "/" -%}
+  {%- assign alt_lang = "tr" -%}
+  {%- assign alt_prefix = "/tr" -%}
+{%- endif -%}
+
+{%- assign url_parts = page.url | split: "/" -%}
+{%- if lang == "tr" -%}
+  {%- assign slug = url_parts[2] -%}
+{%- else -%}
+  {%- assign slug = url_parts[1] -%}
+{%- endif -%}
+{%- assign game = nil -%}
+{%- if slug -%}
+  {%- assign game = site.data.games | where: "id", slug | first -%}
+{%- endif -%}
+
+{%- if lang == "tr" -%}
+  {%- assign alt_url = page.url | remove_first: "/tr" -%}
+{%- else -%}
+  {%- assign alt_url = page.url | prepend: "/tr" -%}
+{%- endif -%}
+{%- assign alt_page = site.pages | where: "url", alt_url | first -%}
+{%- if alt_page -%}
+  {%- assign has_alt = true -%}
+{%- else -%}
+  {%- assign has_alt = false -%}
+  {%- if game -%}
+    {%- assign alt_url = alt_prefix | append: "/" | append: game.id | append: "/" -%}
+  {%- else -%}
+    {%- assign alt_url = alt_prefix | append: "/" -%}
+  {%- endif -%}
+{%- endif -%}
+{%- if lang == "tr" -%}
+  {%- assign en_url = alt_url -%}
+  {%- assign tr_url = page.url -%}
+{%- else -%}
+  {%- assign en_url = page.url -%}
+  {%- assign tr_url = alt_url -%}
+{%- endif -%}

@@ -1,0 +1,7 @@
+{%- assign d = include.date -%}
+{%- if lang == "tr" -%}
+  {%- assign month_index = d | date: "%-m" | minus: 1 -%}
+  {{- d | date: "%-d" }} {{ t.months[month_index] }} {{ d | date: "%Y" -}}
+{%- else -%}
+  {{- d | date: "%B %-d, %Y" -}}
+{%- endif -%}

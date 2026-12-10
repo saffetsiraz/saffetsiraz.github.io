@@ -1,0 +1,338 @@
+# Lucuxis games. The site lists them in this order: PC games, then mobile games.
+#
+# Adding a game (details in README.md):
+#   1. Get the images:  python -P _tools/fetch_store_assets.py steam <app id> <id>
+#                   or  python -P _tools/fetch_store_assets.py play <package> <id>
+#   2. Add an entry below. Keep `id` equal to the image folder name and put text in quotes.
+#   3. Copy any game's index.html to <id>/index.html and tr/<id>/index.html (the files are identical).
+#
+# Fields
+#   id          folder name: /<id>/ and /tr/<id>/; images in assets/img/games/<id>/
+#   platform    pc (Steam) or mobile (Google Play)
+#   status      released, or coming_soon (the Steam button then says "Wishlist")
+#   featured    true for the one PC game shown in the big block on the home page
+#   title       store name (not translated); short_title is used where space is tight
+#   store_url   Steam or Google Play page without tracking parameters
+#   release     release date, YYYY-MM-DD
+#   youtube     YouTube video id (optional); youtube_kind: trailer or gameplay
+#   accent      card color in quotes, for example "#3D7BFF"
+#   shots       number of screenshots in the image folder (shot-1.webp, shot-2.webp ...)
+#   hero        PC: screenshot number used as the page background
+#   promo       mobile: true when promo.webp (landscape artwork) exists
+#   policies    true when /<id>/privacypolicy/ and /<id>/termsofservice/ exist
+#   languages   number of supported languages (PC)
+#   modes       PC: single and/or coop
+#   gamepad     PC: true when a gamepad is recommended
+#   en / tr     tagline (one line), summary (card text), about (paragraphs),
+#               features (text, or title + text, optional icon: wheel car users gamepad), genres
+
+- id: nohesitation
+  platform: pc
+  status: released
+  featured: true
+  title: "No Hesitation"
+  short_title: "No Hesitation"
+  store_url: "https://store.steampowered.com/app/4304840/No_Hesitation/"
+  release: 2026-02-19
+  youtube: ar2aoSioua4
+  youtube_kind: trailer
+  accent: "#FF3131"
+  shots: 4
+  hero: 4
+  languages: 25
+  modes: [single, coop]
+  gamepad: true
+  en:
+    tagline: "A cozy, stress-free driving game with long roads and smooth traffic."
+    summary: "No scores, no timers, no competition. Just you, the road and the rhythm of the drive."
+    about:
+      - "No Hesitation is a small, cozy game made for people who simply enjoy being on the road. Long, uninterrupted highways. Dense but smooth-flowing traffic. No scores to chase, no timers ticking down, no pressure to win."
+      - "The cars feel grounded and believable without demanding too much from you. Drift gently through traffic or slow down and take it all in. Put on some music, clear your head and enjoy the calm of being behind the wheel."
+      - "Your hands on the wheel. No rush. Just the road ahead."
+    features:
+      - { icon: wheel, title: "Grounded handling", text: "Cars that feel believable without fighting you." }
+      - { icon: car, title: "Living traffic", text: "Dense, smooth-flowing highways to weave through." }
+      - { icon: users, title: "Drive together", text: "Online co-op: share the road with friends." }
+      - { icon: gamepad, title: "Controller first", text: "Built to be played with a gamepad." }
+    genres: ["Racing", "Simulation", "Casual"]
+  tr:
+    tagline: "Uzun yollar ve akıcı trafikle huzurlu, stressiz bir sürüş oyunu."
+    summary: "Skor yok, zaman yok, rekabet yok. Sadece sen, yol ve sürüşün ritmi."
+    about:
+      - "No Hesitation, sadece yolda olmanın keyfini çıkarmak isteyenler için yapılmış küçük ve sıcak bir oyun. Uzun ve kesintisiz yollar. Yoğun ama akıcı trafik. Peşinden koşulacak skorlar yok, zaman baskısı yok, kazanma zorunluluğu yok."
+      - "Araçlar gerçekçi hissettirir ama seni yormaz. Trafikte akıcı manevralar yapabilir ya da yavaşlayıp etrafın tadını çıkarabilirsin. Müziği aç, kafanı boşalt ve direksiyon başında olmanın huzurunu yaşa."
+      - "Direksiyon senin. Acele yok. Önünde sadece yol var."
+    features:
+      - { icon: wheel, title: "Gerçekçi sürüş", text: "Seni yormadan inandırıcı hissettiren araçlar." }
+      - { icon: car, title: "Canlı trafik", text: "Arasından süzüleceğin yoğun ve akıcı otoyollar." }
+      - { icon: users, title: "Birlikte sür", text: "Çevrimiçi co-op: yolu arkadaşlarınla paylaş." }
+      - { icon: gamepad, title: "Önce gamepad", text: "Gamepad ile oynanmak için tasarlandı." }
+    genres: ["Yarış", "Simülasyon", "Basit Eğlence"]
+
+- id: hardwarestore
+  platform: pc
+  status: released
+  title: "Hardware Store: Tidy Up"
+  short_title: "Hardware Store"
+  store_url: "https://store.steampowered.com/app/5109060/Hardware_Store_Tidy_Up/"
+  release: 2026-09-21
+  accent: "#FF7A1A"
+  shots: 4
+  hero: 1
+  languages: 1
+  modes: [single]
+  en:
+    tagline: "A cozy sorting simulator about putting a chaotic hardware store back in order."
+    summary: "Pick up tools, find their shelves and enjoy the relaxing rhythm of organizing."
+    about:
+      - "Step into the calm and satisfying world of Hardware Store: Tidy Up. Take a break from the daily rush and dive into a cozy sorting game where your only goal is to clean, arrange and perfectly align a chaotic hardware store."
+      - "Can you restore order to the ultimate hardware store? Grab your clipboard and start tidying up."
+    features:
+      - { title: "Satisfying sorting", text: "Group screws, line up paint cans by shade and put power tools where they belong." }
+      - { title: "Cozy and stress-free", text: "No timers and no high scores, just relaxing organizing with soothing sound." }
+      - { title: "Corner shop to mega store", text: "Maps of different sizes, each with its own layout and new items to tackle." }
+      - { title: "Tactile feel", text: "Every box snaps into place and every shelf ends up flawless." }
+    genres: ["Simulation", "Casual", "Indie"]
+  tr:
+    tagline: "Kaotik bir hırdavatçı dükkanına sakince düzen getirdiğin huzurlu bir sıralama simülatörü."
+    summary: "Aletleri topla, raflarını bul ve düzenlemenin rahatlatıcı ritminin tadını çıkar."
+    about:
+      - "Hardware Store: Tidy Up'ın huzurlu ve tatmin edici dünyasına adım at. Günün koşturmacasına ara ver ve tek amacının kaotik bir hırdavatçıyı temizlemek, düzenlemek ve kusursuz hizalamak olduğu rahatlatıcı bir sıralama oyununa dal."
+      - "Bu hırdavatçıya düzeni geri getirebilir misin? Not altlığını eline al ve düzenlemeye başla."
+    features:
+      - { title: "Tatmin edici sıralama", text: "Vidaları grupla, boya kutularını tonlarına göre diz, elektrikli aletleri yerlerine yerleştir." }
+      - { title: "Huzurlu ve stressiz", text: "Zaman baskısı yok, skor derdi yok; dinlendirici sesler eşliğinde saf düzen keyfi." }
+      - { title: "Mahalle dükkanından mega mağazaya", text: "Her biri farklı yerleşim ve yeni ürünler sunan çeşitli harita boyutları." }
+      - { title: "Hissedilebilir deneyim", text: "Her kutu yerine tam oturur, her raf kusursuz görünür." }
+    genres: ["Simülasyon", "Basit Eğlence", "Bağımsız Yapımcı"]
+
+- id: eggcremental
+  platform: pc
+  status: released
+  title: "Egg-cremental"
+  short_title: "Egg-cremental"
+  store_url: "https://store.steampowered.com/app/4865210/Eggcremental/"
+  release: 2026-07-15
+  accent: "#FFC629"
+  shots: 4
+  hero: 2
+  languages: 1
+  modes: [single]
+  en:
+    tagline: "Chickens lay, eggs fall, profits multiply."
+    summary: "A first-person incremental tycoon: toss eggs into a bottomless pit and build your egg empire."
+    about:
+      - "A bottomless pit, hundreds of wacky chickens and countless eggs. Egg-cremental is a first-person incremental tycoon game that strips away complex mechanics for pure optimization and a constant sense of progression."
+      - "Gather the eggs your chickens produce, hurl them into the mysterious abyss, pocket the cash and reinvest every coin to push production to absolute madness. There is only one way to find out what lies at the bottom of the pit: toss more eggs."
+    features:
+      - { title: "Hurl and earn", text: "Launch eggs into the void in first person and enjoy every satisfying drop." }
+      - { title: "Expansive tech tree", text: "Speed up laying, unlock rare breeds, multiply egg values and buy automation." }
+      - { title: "Your poultry army", text: "Start with a humble coop and grow it into a massive egg factory." }
+      - { title: "Automation", text: "Set up funnels and collectors, then sit back and watch the numbers climb." }
+      - { title: "Relaxing ASMR", text: "Bright visuals and the satisfying sound of eggs plunging into the depths." }
+    genres: ["Simulation", "Casual", "Incremental"]
+  tr:
+    tagline: "Tavuklar yumurtlar, yumurtalar kuyuya düşer, paralar katlanır."
+    summary: "1. şahıs bir incremental tycoon oyunu: yumurtaları dipsiz kuyuya fırlat, yumurta imparatorluğunu kur."
+    about:
+      - "Dipsiz bir kuyu, yüzlerce çılgın tavuk ve tonlarca yumurta! Egg-cremental, karmaşık mekaniklerden uzak; saf optimizasyon ve sürekli ilerleme hissi sunan 1. şahıs bir incremental tycoon oyunu."
+      - "Tavuklarının ürettiği yumurtaları topla, onları gizemli kuyuya fırlat, parayı kap ve üretimi çılgınlık seviyesine çıkarmak için yeniden yatır. Kuyunun dibinde ne olduğunu öğrenmenin tek yolu var: daha fazla yumurta fırlatmak!"
+    features:
+      - { title: "Fırlat ve kazan", text: "Yumurtaları 1. şahıs bakışla kuyuya gönder; her düşüş cüzdanına yeni para demek." }
+      - { title: "Geniş teknoloji ağacı", text: "Yumurtlama hızını artır, egzotik tavukların kilidini aç, yumurta değerlerini katla." }
+      - { title: "Tavuk ordun", text: "Basit bir kümesle başla, onu dev bir yumurta fabrikasına dönüştür." }
+      - { title: "Otomasyon", text: "Sistemini kur, arkana yaslan ve sayıların büyümesini izle." }
+      - { title: "Rahatlatıcı ASMR", text: "Canlı görseller ve kuyuya düşen yumurtaların tatmin edici sesleri." }
+    genres: ["Simülasyon", "Basit Eğlence", "Incremental"]
+
+- id: woodclicker
+  platform: pc
+  status: released
+  title: "Wood Clicker"
+  short_title: "Wood Clicker"
+  store_url: "https://store.steampowered.com/app/4167300/Wood_Clicker/"
+  release: 2025-12-04
+  youtube: ij9n15-0CeQ
+  youtube_kind: trailer
+  accent: "#55B848"
+  shots: 4
+  hero: 1
+  languages: 16
+  modes: [single]
+  en:
+    tagline: "Hold to chop, earn and grow your idle lumber empire."
+    summary: "A relaxing 2D idle clicker: chop wood, build upgrades and keep earning while you're away."
+    about:
+      - "Hold to chop, earn and grow your forest empire, one log at a time. Wood Clicker is a relaxing 2D idle clicker with smooth, satisfying chopping and a calm, cozy forest."
+      - "Grow your wood income with upgrades and buildings, automate your lumber business and keep earning even while the game is closed. Made for chill sessions or for playing on the side."
+    features:
+      - { title: "Hold to gather", text: "Smooth and satisfying chopping." }
+      - { title: "Upgrades and buildings", text: "Grow your wood income and efficiency." }
+      - { title: "Offline progress", text: "Keep earning while the game is closed." }
+      - { title: "Relaxing idle play", text: "Made for chill sessions or multitasking." }
+      - { title: "Cozy nature art", text: "Simple visuals and a calm atmosphere." }
+    genres: ["Idle", "Casual", "Strategy"]
+  tr:
+    tagline: "Basılı tut, odun kes, kazan ve idle odun imparatorluğunu büyüt."
+    summary: "Rahatlatıcı bir 2D idle tıklama oyunu: odun kes, yükseltmeler yap, oyun kapalıyken bile kazan."
+    about:
+      - "Basılı tut, odun kes, kazan ve orman imparatorluğunu büyüt; her adımda bir kütük! Wood Clicker, akıcı ve tatmin edici kesme mekaniği ve huzurlu bir ormanla rahatlatıcı bir 2D idle tıklama oyunu."
+      - "Yükseltmeler ve binalarla odun gelirini artır, işini otomatikleştir ve oyun kapalıyken bile kazanmaya devam et. Sakin zamanlar ya da başka işlerle uğraşırken oynamak için birebir."
+    features:
+      - { title: "Basılı tutarak odun topla", text: "Akıcı ve tatmin edici kesme mekaniği." }
+      - { title: "Yükseltmeler ve binalar", text: "Odun gelirini ve verimliliğini artır." }
+      - { title: "Çevrimdışı kazanç", text: "Oyun kapalıyken bile kazanmaya devam et." }
+      - { title: "Rahatlatıcı idle deneyimi", text: "Sakin zamanlar veya çoklu görevler için." }
+      - { title: "Doğal ve sıcak sanat tarzı", text: "Sade görseller, huzurlu bir atmosfer." }
+    genres: ["İdle", "Basit Eğlence", "Strateji"]
+
+- id: vacuumblocks
+  platform: mobile
+  status: released
+  title: "Vacuum Blocks Puzzle Game"
+  short_title: "Vacuum Blocks"
+  store_url: "https://play.google.com/store/apps/details?id=com.lucuxis.vacuum.blocks.puzzle.game"
+  accent: "#3D7BFF"
+  shots: 6
+  policies: true
+  en:
+    tagline: "Send the right vacuum, clear the pixel art and solve colorful puzzles."
+    summary: "Every level is a pixel picture, and every block has to go."
+    about:
+      - "Every level is a pixel picture, and every block has to go."
+      - "Tap a vacuum to send it around the conveyor. It sucks up the blocks of its own color that it can reach. If it can't fill up, it parks and waits. Fill every parking spot and the level is over. Easy to learn, and it gets tricky fast."
+      - "Plan the order, keep your parking free and clear the picture."
+    features:
+      - "Colorful pixel art levels"
+      - "One-tap controls: choose which vacuum goes next"
+      - "New mechanics as you progress: surprise vacuums, connected vacuums, hard blocks, keys and locks, block generators"
+      - "Four boosters for tight spots, including a super vacuum that clears a whole color"
+      - "Daily rewards, a leaderboard and achievements with Google Play Games"
+      - "No time limit inside a level, and no internet needed to play"
+    genres: ["Puzzle", "Pixel art"]
+  tr:
+    tagline: "Doğru süpürgeyi gönder, piksel resmi temizle, renkli bulmacaları çöz."
+    summary: "Her bölüm bir piksel resim ve bütün bloklar gitmek zorunda."
+    about:
+      - "Her bölüm bir piksel resim ve bütün bloklar gitmek zorunda."
+      - "Bir süpürgeye dokun, konveyörde tura çıksın. Ulaşabildiği kendi rengindeki blokları çeker. Dolmadan dönerse park yerinde bekler. Bütün park yerleri dolarsa bölüm biter. Öğrenmesi kolay, ustalaşması zor."
+      - "Sırayı planla, park yerini boş tut, resmi temizle."
+    features:
+      - "Renkli piksel resim bölümler"
+      - "Tek dokunuşla oynanır: sıradaki süpürgeyi sen seçersin"
+      - "İlerledikçe yeni kurallar: sürpriz süpürgeler, bağlı süpürgeler, sert bloklar, anahtar ve kilitler, blok üreteçleri"
+      - "Zor anlar için dört güçlendirici; biri bir rengi tümden temizleyen süper süpürge"
+      - "Günlük ödüller, Google Play Games ile liderlik tablosu ve başarımlar"
+      - "Bölümlerde süre sınırı yok ve internetsiz de oynanır"
+    genres: ["Bulmaca", "Piksel sanat"]
+
+- id: mergebuddies
+  platform: mobile
+  status: released
+  title: "Merge Buddies"
+  short_title: "Merge Buddies"
+  store_url: "https://play.google.com/store/apps/details?id=com.Merge.Fellas.Drop.Master.MergeBuddies"
+  youtube: 6W7iKmVDXB4
+  youtube_kind: gameplay
+  accent: "#9B5CFF"
+  shots: 6
+  policies: true
+  en:
+    tagline: "Drop, stack and merge objects in a fun and addictive 2D puzzle game."
+    summary: "Merge matching buddies into bigger ones and beat your high score."
+    about:
+      - "Ready for a satisfying challenge? Merge Buddies is a colorful merge puzzle game where you drop and combine matching objects to create bigger ones. Keep stacking, merging and planning ahead to beat your high score."
+      - "Drop objects onto the board, merge two of the same type to make something new and keep going to unlock the largest and rarest object of all. Watch your space: once the board is full, it's game over."
+    features:
+      - "Simple yet strategic merge mechanics"
+      - "Endless play with a rising challenge"
+      - "Bright and playful 2D graphics"
+      - "Relaxing but addictive arcade fun"
+      - "Play offline or online, whenever you like"
+    genres: ["Puzzle", "Merge"]
+  tr:
+    tagline: "Eğlenceli ve bağımlılık yaratan bu 2D bulmaca oyununda nesneleri bırak, üst üste koy ve birleştir."
+    summary: "Eşleşen dostları birleştirip daha büyüklerini yap, en yüksek puanını geç."
+    about:
+      - "Tatmin edici bir mücadeleye hazır mısın? Merge Buddies, eşleşen nesneleri düşürüp birleştirerek daha büyüklerini oluşturduğun renkli bir birleştirme bulmaca oyunu. En yüksek puanını geçmek için istiflemeye, birleştirmeye ve önceden plan yapmaya devam et."
+      - "Nesneleri tahtaya bırak, aynı türden ikisini birleştirip yeni bir şey oluştur ve en büyük, en nadir nesneye ulaşana kadar devam et. Alanına dikkat et: tahta dolduğunda oyun biter."
+    features:
+      - "Basit ama stratejik birleştirme mekanikleri"
+      - "Artan zorlukla sonsuz oyun"
+      - "Parlak ve eğlenceli 2D grafikler"
+      - "Rahatlatıcı ama bağımlılık yapan arcade eğlencesi"
+      - "İstediğin zaman çevrimdışı ya da çevrimiçi oyna"
+    genres: ["Bulmaca", "Birleştirme"]
+
+- id: blockzen
+  platform: mobile
+  status: released
+  title: "Block Zen: Relax Puzzle Game"
+  short_title: "Block Zen"
+  store_url: "https://play.google.com/store/apps/details?id=com.Lucuxis.BlockZenRelaxPuzzleGame"
+  accent: "#FF9F43"
+  shots: 5
+  policies: true
+  en:
+    tagline: "Relax with addictive block puzzle gameplay. Play offline anytime."
+    summary: "A calm block puzzle: place blocks, clear rows and columns, no time limits."
+    about:
+      - "Block Zen: Relax Puzzle Game is a calming block puzzle designed to relax your mind while keeping your brain active. Smooth animations and satisfying effects play every time you clear blocks."
+      - "Drag and place blocks on the board, complete rows or columns to clear them and keep the board clean. There are no time limits: the controls are simple to pick up, and the puzzle takes a while to master."
+    features:
+      - "Classic block puzzle gameplay"
+      - "Relaxing zen-style visuals"
+      - "Offline play, no Wi-Fi needed"
+      - "Endless mode: chase your high score"
+      - "Clean and minimal design"
+    genres: ["Puzzle", "Blocks"]
+  tr:
+    tagline: "Bağımlılık yaratan blok bulmaca oyunuyla rahatla. İstediğin zaman çevrimdışı oyna."
+    summary: "Sakin bir blok bulmaca: blokları yerleştir, satır ve sütunları temizle, süre sınırı yok."
+    about:
+      - "Block Zen: Relax Puzzle Game, zihnini rahatlatırken beynini aktif tutmak için tasarlanmış sakinleştirici bir blok bulmaca oyunu. Blokları her temizlediğinde akıcı animasyonlar ve tatmin edici efektler seni bekliyor."
+      - "Blokları tahtaya sürükle ve yerleştir, satır ya da sütunları tamamlayarak temizle ve tahtayı temiz tut. Süre sınırı yok: kontroller kolay, bulmaca ise ustalık ister."
+    features:
+      - "Klasik blok bulmaca mekaniği"
+      - "Rahatlatıcı zen tarzı görseller"
+      - "Çevrimdışı oyun, WiFi gerekmez"
+      - "Sonsuz mod: en yüksek puanının peşine düş"
+      - "Sade ve temiz tasarım"
+    genres: ["Bulmaca", "Blok"]
+
+- id: parkingorder
+  platform: mobile
+  status: released
+  title: "Parking Order Puzzle: Car Game"
+  short_title: "Parking Order"
+  store_url: "https://play.google.com/store/apps/details?id=com.SaffetSiraz.car.parking.order.puzzle"
+  accent: "#FFB020"
+  shots: 6
+  promo: true
+  policies: true
+  en:
+    tagline: "A fun car parking order and traffic jam puzzle."
+    summary: "Move the cars in the right order, clear the traffic jam and park them all."
+    about:
+      - "Parking Order Puzzle tests your logic and strategy. Move the cars in the right order, clear the traffic jam and become the ultimate parking master."
+      - "Every level brings a new challenge, from simple parking to tricky stages that need logic, quick thinking and smart moves. Can you solve every puzzle and master the traffic?"
+    features:
+      - "Hundreds of parking order puzzle levels"
+      - "Smooth controls and colorful cars"
+      - "Traffic jam puzzles that get trickier as you go"
+      - "Easy to play, hard to master"
+      - "Free to play, with an offline mode"
+    genres: ["Puzzle", "Cars"]
+  tr:
+    tagline: "Eğlenceli otopark düzeni ve trafik sıkışıklığı bulmacası."
+    summary: "Arabaları doğru sırayla hareket ettir, trafiği aç ve hepsini park et."
+    about:
+      - "Parking Order Puzzle mantığını ve stratejini test eder. Arabaları doğru sırayla hareket ettir, trafik sıkışıklığını çöz ve en iyi park ustası ol."
+      - "Her seviye yeni bir zorlukla geliyor: basit park etmeden mantık, hızlı düşünme ve akıllıca hamle gerektiren zorlu aşamalara kadar. Her bulmacayı çözüp trafiğin üstesinden gelebilir misin?"
+    features:
+      - "Yüzlerce park sırası bulmaca seviyesi"
+      - "Akıcı kontroller ve rengârenk arabalar"
+      - "Gittikçe zorlaşan trafik sıkışıklığı bulmacaları"
+      - "Oynaması kolay, ustalaşması zor"
+      - "Ücretsiz, çevrimdışı modu da var"
+    genres: ["Bulmaca", "Araba"]

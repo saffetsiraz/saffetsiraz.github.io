@@ -1,0 +1,172 @@
+---
+layout: default
+---
+{%- include context.html -%}
+{%- assign featured = site.data.games | where: "featured", true | first -%}
+{%- assign ft = featured[lang] -%}
+{%- assign pc_games = site.data.games | where: "platform", "pc" -%}
+{%- assign mobile_games = site.data.games | where: "platform", "mobile" -%}
+{%- assign hero_img = "/assets/img/games/" | append: featured.id | append: "/shot-" | append: featured.hero -%}
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-media">
+    <img src="{{ hero_img }}.webp" srcset="{{ hero_img }}-sm.webp 800w, {{ hero_img }}.webp 1600w" sizes="100vw" width="1600" height="900" alt="" fetchpriority="high" decoding="async">
+  </div>
+  <div class="trails" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <p class="kicker">{{ t.hero.kicker }}</p>
+      <h1 class="display hero-title" id="hero-title"><span>{{ t.hero.line1 }}</span> <span class="accent">{{ t.hero.line2 }}</span></h1>
+      <p class="hero-text">{{ t.hero.text }}</p>
+      <div class="actions">
+        {% include store-button.html game=featured context="home-hero" label=t.hero.play %}
+        {%- if featured.youtube %}
+        <a class="btn btn-ghost" href="https://www.youtube.com/watch?v={{ featured.youtube }}" data-youtube="{{ featured.youtube }}" data-title="{{ featured.title | escape }}"><svg class="ic" aria-hidden="true"><use href="#i-play"></use></svg><span>{{ t.cta.trailer }}</span></a>
+        {%- endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap platforms">
+    <a class="platform" href="#pc">
+      <span class="platform-icon"><svg class="ic" aria-hidden="true"><use href="#i-monitor"></use></svg></span>
+      <span class="platform-text"><strong>{{ t.platforms.pc }}</strong><span>{{ pc_games.size }} {{ t.platforms.games }} · {{ t.platforms.pc_text }}</span></span>
+      <span class="platform-thumbs is-wide" aria-hidden="true">
+        {%- for item in pc_games limit: 4 %}<img src="/assets/img/games/{{ item.id }}/capsule.webp" width="920" height="430" alt="" loading="lazy" decoding="async">{% endfor -%}
+      </span>
+      <svg class="ic arrow" aria-hidden="true"><use href="#i-arrow"></use></svg>
+    </a>
+    <a class="platform" href="#mobile">
+      <span class="platform-icon"><svg class="ic" aria-hidden="true"><use href="#i-phone"></use></svg></span>
+      <span class="platform-text"><strong>{{ t.platforms.mobile }}</strong><span>{{ mobile_games.size }} {{ t.platforms.games }} · {{ t.platforms.mobile_text }}</span></span>
+      <span class="platform-thumbs" aria-hidden="true">
+        {%- for item in mobile_games limit: 4 %}<img src="/assets/img/games/{{ item.id }}/icon.webp" width="256" height="256" alt="" loading="lazy" decoding="async">{% endfor -%}
+      </span>
+      <svg class="ic arrow" aria-hidden="true"><use href="#i-arrow"></use></svg>
+    </a>
+  </div>
+</section>
+
+<section class="section" id="pc" aria-labelledby="pc-title">
+  <div class="wrap">
+    <header class="section-head reveal">
+      <div>
+        <p class="kicker">{{ t.pc.kicker }}</p>
+        <h2 class="display" id="pc-title">{{ t.pc.title }}</h2>
+      </div>
+      <p>{{ t.pc.text }}</p>
+    </header>
+
+    <article class="feature reveal" style="--accent: {{ featured.accent }}" aria-labelledby="featured-title">
+      <div class="feature-media">
+        {%- assign feature_poster = "/assets/img/games/" | append: featured.id | append: "/shot-1.webp" %}
+        {%- if featured.youtube %}
+        {% include trailer.html game=featured poster=feature_poster %}
+        {%- else %}
+        <img src="{{ feature_poster }}" width="1600" height="900" alt="" loading="lazy" decoding="async">
+        {%- endif %}
+      </div>
+      <div class="feature-body">
+        <p class="kicker no-line"><span class="live-dot" aria-hidden="true"></span>{{ t.pc.featured }}</p>
+        <h3 class="display feature-title" id="featured-title" lang="en">{{ featured.title }}</h3>
+        <p class="lead">{{ ft.tagline }}</p>
+        <ul class="feature-list">
+          {%- for feature in ft.features %}
+          <li>
+            {%- if feature.icon %}<svg class="ic" aria-hidden="true"><use href="#i-{{ feature.icon }}"></use></svg>{% endif %}
+            <span><strong>{{ feature.title }}</strong><span>{{ feature.text }}</span></span>
+          </li>
+          {%- endfor %}
+        </ul>
+        <p class="meta">{{ t.game.out_now }} · {% include date.html date=featured.release %} · Windows</p>
+        <div class="actions">
+          {% include store-button.html game=featured context="home-featured" %}
+          <a class="btn btn-ghost" href="{{ prefix }}/{{ featured.id }}/"><span>{{ t.cta.game_page }}</span><svg class="ic" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+        </div>
+      </div>
+    </article>
+
+    <div class="sub-head reveal">
+      <h3 class="display">{{ t.pc.also }}</h3>
+      <p>{{ t.pc.also_text }}</p>
+    </div>
+    <div class="card-grid">
+      {%- for item in pc_games %}{% unless item.featured %}
+      {% include pc-card.html game=item context="home" %}
+      {%- endunless %}{% endfor %}
+    </div>
+  </div>
+</section>
+
+<div class="lane" aria-hidden="true"></div>
+
+<section class="section" id="mobile" aria-labelledby="mobile-title">
+  <div class="wrap">
+    <header class="section-head reveal">
+      <div>
+        <p class="kicker">{{ t.mobile.kicker }}</p>
+        <h2 class="display" id="mobile-title">{{ t.mobile.title }}</h2>
+      </div>
+      <p>{{ t.mobile.text }}</p>
+    </header>
+    <div class="m-grid">
+      {%- for item in mobile_games %}
+      {% include mobile-card.html game=item context="home" %}
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+<div class="lane" aria-hidden="true"></div>
+
+<section class="section" id="about" aria-labelledby="about-title">
+  <div class="wrap about-grid">
+    <div class="about-copy reveal">
+      <p class="kicker">{{ t.about.kicker }}</p>
+      <h2 class="display" id="about-title">{{ t.about.title }}</h2>
+      {%- for paragraph in t.about.text %}
+      <p>{{ paragraph }}</p>
+      {%- endfor %}
+      <div class="actions">
+        <a class="btn btn-ghost" href="{{ site.links.steam }}"><svg class="ic" aria-hidden="true"><use href="#i-steam"></use></svg><span>{{ t.about.follow_steam }}</span></a>
+        <a class="btn btn-ghost" href="{{ site.links.play }}"><svg class="ic" aria-hidden="true"><use href="#i-googleplay"></use></svg><span>Google Play</span></a>
+        <a class="btn btn-ghost" href="{{ site.links.youtube }}"><svg class="ic" aria-hidden="true"><use href="#i-youtube"></use></svg><span>{{ t.about.follow_youtube }}</span></a>
+      </div>
+    </div>
+    <aside class="factsheet reveal" aria-label="{{ t.about.facts_label }}">
+      <img class="fact-logo" src="/assets/img/brand/icon-192.png" width="192" height="192" alt="Lucuxis logo" loading="lazy">
+      <dl>
+        <div><dt>{{ t.about.based }}</dt><dd>{{ t.about.based_value }}</dd></div>
+        <div><dt>{{ t.about.team }}</dt><dd>{{ t.about.team_value }}</dd></div>
+        <div><dt>{{ t.about.platforms }}</dt><dd>{{ t.about.platforms_value }}</dd></div>
+        <div><dt>{{ t.about.games }}</dt><dd>{{ site.data.games.size }}</dd></div>
+        <div><dt>{{ t.about.contact }}</dt><dd><a href="mailto:{{ site.email }}">{{ site.email }}</a></dd></div>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<section class="section section-support" id="support" aria-labelledby="support-title">
+  <div class="wrap">
+    <div class="support-card reveal">
+      <div class="support-copy">
+        <p class="kicker">{{ t.support.kicker }}</p>
+        <h2 class="display" id="support-title">{{ t.support.title }}</h2>
+        <p>{{ t.support.text }}</p>
+      </div>
+      <a class="btn btn-red" href="mailto:{{ site.email }}"><svg class="ic" aria-hidden="true"><use href="#i-mail"></use></svg><span>{{ t.cta.email }}</span></a>
+    </div>
+    <div class="legal-block reveal">
+      <h3>{{ t.support.legal_title }}{{ t.support.english_only }}</h3>
+      <ul class="legal-list">
+        {%- for item in mobile_games %}{% if item.policies %}
+        <li>
+          <span class="legal-game"><img src="/assets/img/games/{{ item.id }}/icon.webp" width="256" height="256" alt="" loading="lazy" decoding="async"><span lang="en">{{ item.short_title }}</span></span>
+          <span class="legal-links"><a href="/{{ item.id }}/privacypolicy/">{{ t.game.privacy }}</a><a href="/{{ item.id }}/termsofservice/">{{ t.game.terms }}</a></span>
+        </li>
+        {%- endif %}{% endfor %}
+      </ul>
+    </div>
+  </div>
+</section>

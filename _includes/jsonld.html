@@ -1,0 +1,55 @@
+{%- assign site_url = "/" | absolute_url -%}
+{%- if page.layout == "home" %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "{{ site_url }}#organization",
+      "name": "Lucuxis",
+      "url": "{{ site_url }}",
+      "logo": "{{ '/assets/img/brand/icon-512.png' | absolute_url }}",
+      "email": {{ site.email | jsonify }},
+      "sameAs": [{{ site.links.steam | jsonify }}, {{ site.links.play | jsonify }}, {{ site.links.youtube | jsonify }}]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "{{ site_url }}#website",
+      "name": "Lucuxis",
+      "url": {{ home_url | absolute_url | jsonify }},
+      "inLanguage": {{ lang | jsonify }},
+      "publisher": { "@id": "{{ site_url }}#organization" }
+    }
+  ]
+}
+</script>
+{%- elsif page.layout == "game" and game %}
+{%- assign gt = game[lang] %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoGame",
+  "name": {{ game.title | jsonify }},
+  "url": {{ page.url | absolute_url | jsonify }},
+  "description": {{ gt.tagline | jsonify }},
+  "image": {{ og_image | absolute_url | jsonify }},
+  "inLanguage": {{ lang | jsonify }},
+  "genre": {{ gt.genres | jsonify }},
+  {%- if game.platform == "pc" %}
+  "gamePlatform": "PC",
+  "operatingSystem": "Windows",
+  {%- else %}
+  "gamePlatform": "Android",
+  "operatingSystem": "Android",
+  {%- endif %}
+  "applicationCategory": "Game",
+  {%- if game.release %}
+  "datePublished": {{ game.release | date: "%Y-%m-%d" | jsonify }},
+  {%- endif %}
+  "sameAs": {{ game.store_url | jsonify }},
+  "author": { "@type": "Organization", "name": "Lucuxis", "url": "{{ site_url }}" },
+  "publisher": { "@type": "Organization", "name": "Lucuxis", "url": "{{ site_url }}" }
+}
+</script>
+{%- endif %}

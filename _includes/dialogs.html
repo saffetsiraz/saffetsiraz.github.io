@@ -1,0 +1,15 @@
+<dialog class="modal video-modal" id="video-dialog" aria-label="{{ t.game.video }}">
+  <button class="modal-close" type="button" data-close aria-label="{{ t.close }}"><svg class="ic" aria-hidden="true"><use href="#i-close"></use></svg></button>
+  <div class="video-frame" data-video-frame></div>
+</dialog>
+{%- if page.layout == "game" %}
+<dialog class="modal lightbox" id="lightbox" aria-label="{{ t.game.screenshots }}">
+  <button class="modal-close" type="button" data-close aria-label="{{ t.close }}"><svg class="ic" aria-hidden="true"><use href="#i-close"></use></svg></button>
+  <button class="lb-nav lb-prev" type="button" data-prev aria-label="{{ t.game.prev }}"><svg class="ic" aria-hidden="true"><use href="#i-chevron-left"></use></svg></button>
+  <figure class="lb-figure">
+    <img data-lightbox-img src="data:," alt="">
+    <figcaption data-lightbox-caption></figcaption>
+  </figure>
+  <button class="lb-nav lb-next" type="button" data-next aria-label="{{ t.game.next }}"><svg class="ic" aria-hidden="true"><use href="#i-chevron-right"></use></svg></button>
+</dialog>
+{%- endif %}

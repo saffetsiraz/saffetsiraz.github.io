@@ -1,0 +1,21 @@
+---
+layout: default
+title: Page not found
+permalink: /404.html
+robots: noindex
+---
+{%- assign en = site.data.i18n.en -%}
+{%- assign tr = site.data.i18n.tr -%}
+<section class="notfound">
+  <div class="trails" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="notfound-inner">
+    <p class="kicker no-line">{{ en.notfound.code }}</p>
+    <h1 class="display">{{ en.notfound.title }}</h1>
+    <p class="lead">{{ en.notfound.text }}</p>
+    <p class="lead notfound-tr" lang="tr">{{ tr.notfound.title }}. {{ tr.notfound.text }}</p>
+    <div class="actions">
+      <a class="btn btn-red" href="/"><span>{{ en.notfound.home }}</span></a>
+      <a class="btn btn-ghost" href="/tr/" lang="tr"><span>{{ tr.notfound.home }}</span></a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,14 @@
+{%- assign g = include.game -%}
+<a class="mini" href="{{ prefix }}/{{ g.id }}/" style="--accent: {{ g.accent }}">
+  <span class="mini-media">
+    {%- if g.platform == "pc" %}
+    <img class="mini-capsule" src="/assets/img/games/{{ g.id }}/capsule.webp" width="920" height="430" alt="" loading="lazy" decoding="async">
+    {%- else %}
+    <img class="mini-icon" src="/assets/img/games/{{ g.id }}/icon.webp" width="256" height="256" alt="" loading="lazy" decoding="async">
+    {%- endif %}
+  </span>
+  <span class="mini-body">
+    <strong lang="en">{{ g.short_title }}</strong>
+    <span>{% if g.platform == "pc" %}{{ t.game.platform_pc }}{% else %}{{ t.game.platform_mobile }}{% endif %}</span>
+  </span>
+</a>

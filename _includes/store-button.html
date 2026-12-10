@@ -1,0 +1,16 @@
+{%- comment -%}
+  Store button for one game. Parameters: game, context (campaign name for the store's
+  analytics, for example "home" or the game id), size ("sm" or empty), block (true for full width), label (optional).
+{%- endcomment -%}
+{%- assign g = include.game -%}
+{%- assign classes = "btn" -%}
+{%- if include.size == "sm" -%}{%- assign classes = classes | append: " btn-sm" -%}{%- endif -%}
+{%- if include.block -%}{%- assign classes = classes | append: " btn-block" -%}{%- endif -%}
+{%- if g.platform == "pc" -%}
+  {%- if g.status == "coming_soon" -%}{%- assign label = t.cta.wishlist -%}{%- else -%}{%- assign label = t.cta.buy -%}{%- endif -%}
+  {%- if include.label -%}{%- assign label = include.label -%}{%- endif -%}
+<a class="{{ classes }} btn-red" href="{{ g.store_url }}?utm_source=lucuxis_site&amp;utm_medium=web&amp;utm_campaign={{ include.context }}"><svg class="ic" aria-hidden="true"><use href="#i-steam"></use></svg><span>{{ label }}</span></a>
+{%- else -%}
+  {%- assign label = include.label | default: t.cta.play -%}
+<a class="{{ classes }} btn-light" href="{{ g.store_url }}&amp;referrer=utm_source%3Dlucuxis_site%26utm_medium%3Dweb%26utm_campaign%3D{{ include.context }}"><svg class="ic" aria-hidden="true"><use href="#i-googleplay"></use></svg><span>{{ label }}</span></a>
+{%- endif -%}

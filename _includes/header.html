@@ -1,0 +1,26 @@
+<a class="skip" href="#main">{{ t.skip }}</a>
+<header class="site-header" data-header>
+  <div class="header-inner">
+    <a class="brand" href="{{ home_url }}"><img src="/assets/img/brand/logo-plate.png" width="420" height="137" alt="Lucuxis"></a>
+    <nav class="site-nav" id="site-nav" aria-label="{{ t.nav.label }}">
+      <ul>
+        <li><a href="{{ home_url }}#pc">{{ t.nav.pc }}</a></li>
+        <li><a href="{{ home_url }}#mobile">{{ t.nav.mobile }}</a></li>
+        <li><a href="{{ home_url }}#about">{{ t.nav.about }}</a></li>
+        <li><a href="{{ home_url }}#support">{{ t.nav.support }}</a></li>
+      </ul>
+      <div class="nav-extra">
+        {% include lang-switch.html %}
+        <div class="nav-icons">
+          <a class="icon-link" href="{{ site.links.steam }}" aria-label="Lucuxis on Steam"><svg class="ic" aria-hidden="true"><use href="#i-steam"></use></svg></a>
+          <a class="icon-link" href="{{ site.links.play }}" aria-label="Lucuxis on Google Play"><svg class="ic" aria-hidden="true"><use href="#i-googleplay"></use></svg></a>
+          <a class="icon-link" href="{{ site.links.youtube }}" aria-label="Lucuxis on YouTube"><svg class="ic" aria-hidden="true"><use href="#i-youtube"></use></svg></a>
+        </div>
+      </div>
+    </nav>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="{{ t.menu }}" data-menu-toggle>
+      <svg class="ic ic-menu" aria-hidden="true"><use href="#i-menu"></use></svg>
+      <svg class="ic ic-close" aria-hidden="true"><use href="#i-close"></use></svg>
+    </button>
+  </div>
+</header>

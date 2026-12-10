@@ -1,0 +1,33 @@
+{%- include context.html -%}
+{%- if page.layout == "home" -%}
+  {%- assign page_title = t.meta.home_title -%}
+  {%- assign page_description = t.meta.home_description -%}
+  {%- assign og_image = "/assets/img/brand/og-home.jpg" -%}
+{%- elsif page.layout == "game" and game -%}
+  {%- assign gt = game[lang] -%}
+  {%- assign page_title = game.title | append: " · Lucuxis" -%}
+  {%- assign page_description = gt.tagline | append: " " | append: gt.summary -%}
+  {%- assign og_image = "/assets/img/games/" | append: game.id | append: "/og.jpg" -%}
+{%- else -%}
+  {%- assign page_title = page.title | default: site.title -%}
+  {%- unless page_title contains "Lucuxis" -%}
+    {%- assign page_title = page_title | append: " · Lucuxis" -%}
+  {%- endunless -%}
+  {%- assign page_description = page.description | default: site.description -%}
+  {%- assign og_image = "/assets/img/brand/og-home.jpg" -%}
+{%- endif -%}
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+{% include head.html %}
+</head>
+<body class="page-{{ page.layout | default: 'default' }}">
+{% include icons.svg %}
+{% include header.html %}
+<main id="main">
+{{ content }}
+</main>
+{% include footer.html %}
+{% include dialogs.html %}
+</body>
+</html>

@@ -1,6 +1,48 @@
 title: Lucuxis
+description: >-
+  Lucuxis is a solo indie game developer from Türkiye making cozy driving games for PC on Steam
+  and colorful puzzle games for Android on Google Play.
+url: "https://saffetsiraz.github.io"
 lang: en
+email: "saffet57siraz@gmail.com"
+links:
+  steam: "https://store.steampowered.com/developer/Lucuxis"
+  play: "https://play.google.com/store/apps/dev?id=5377612812916460577"
+  youtube: "https://www.youtube.com/@Lucuxis"
+
+# GitHub Pages loads the Primer theme when no theme is set; the site has its own layouts.
+theme: null
+
 markdown: kramdown
 kramdown:
   input: GFM
   hard_wrap: false
+
+plugins:
+  - jekyll-sitemap
+
+# Unknown filters and broken tags fail the build instead of rendering silently.
+liquid:
+  error_mode: strict
+  strict_filters: true
+
+exclude:
+  - README.md
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      lang: en
+  - scope:
+      path: "tr"
+    values:
+      lang: tr
+  - scope:
+      path: "google9e47a646460da0c1.html"
+    values:
+      sitemap: false
+  - scope:
+      path: "404.html"
+    values:
+      sitemap: false

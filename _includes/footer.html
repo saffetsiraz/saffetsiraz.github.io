@@ -1,0 +1,37 @@
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <a href="{{ home_url }}"><img src="/assets/img/brand/logo-plate.png" width="420" height="137" alt="Lucuxis" loading="lazy"></a>
+      <p>{{ t.footer.tagline }}</p>
+    </div>
+    <nav aria-label="{{ t.footer.games }}">
+      <h2>{{ t.footer.games }}</h2>
+      <ul>
+        {%- for item in site.data.games %}
+        <li><a href="{{ prefix }}/{{ item.id }}/" lang="en">{{ item.short_title }}</a></li>
+        {%- endfor %}
+      </ul>
+    </nav>
+    <div>
+      <h2>{{ t.footer.follow }}</h2>
+      <ul>
+        <li><a href="{{ site.links.steam }}">Steam</a></li>
+        <li><a href="{{ site.links.play }}">Google Play</a></li>
+        <li><a href="{{ site.links.youtube }}">YouTube</a></li>
+        <li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
+      </ul>
+    </div>
+    <nav aria-label="{{ t.footer.legal }}">
+      <h2>{{ t.footer.legal }}</h2>
+      <ul>
+        {%- for item in site.data.games %}{% if item.policies %}
+        <li><span lang="en">{{ item.short_title }}</span>: <a href="/{{ item.id }}/privacypolicy/">{{ t.game.privacy }}</a> · <a href="/{{ item.id }}/termsofservice/">{{ t.game.terms }}</a></li>
+        {%- endif %}{% endfor %}
+      </ul>
+    </nav>
+  </div>
+  <div class="wrap footer-bottom">
+    <span>&copy; {{ site.time | date: "%Y" }} Lucuxis</span>
+    {% include lang-switch.html %}
+  </div>
+</footer>

@@ -1,0 +1,11 @@
+{%- comment -%}
+  Video poster that opens the YouTube video in a dialog (assets/site.js). Without JavaScript it is a
+  plain link to YouTube. Parameters: game, poster (image path), width, height.
+{%- endcomment -%}
+{%- assign g = include.game -%}
+{%- if g.youtube_kind == "gameplay" -%}{%- assign video_label = t.cta.gameplay -%}{%- else -%}{%- assign video_label = t.cta.trailer -%}{%- endif -%}
+<a class="trailer" href="https://www.youtube.com/watch?v={{ g.youtube }}" data-youtube="{{ g.youtube }}" data-title="{{ g.title | escape }}">
+  <img src="{{ include.poster }}" width="{{ include.width | default: 1600 }}" height="{{ include.height | default: 900 }}" alt="" loading="lazy" decoding="async">
+  <span class="trailer-play" aria-hidden="true"><svg class="ic"><use href="#i-play"></use></svg></span>
+  <span class="trailer-label">{{ video_label }}<span class="sr-only">: <span lang="en">{{ g.title }}</span> (YouTube)</span></span>
+</a>

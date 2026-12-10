@@ -184,7 +184,7 @@
       - { title: "Çevrimdışı kazanç", text: "Oyun kapalıyken bile kazanmaya devam et." }
       - { title: "Rahatlatıcı idle deneyimi", text: "Sakin zamanlar veya çoklu görevler için." }
       - { title: "Doğal ve sıcak sanat tarzı", text: "Sade görseller, huzurlu bir atmosfer." }
-    genres: ["İdle", "Basit Eğlence", "Strateji"]
+    genres: ["Idle", "Basit Eğlence", "Strateji"]
 
 - id: vacuumblocks
   platform: mobile

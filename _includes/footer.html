@@ -18,7 +18,7 @@
         <li><a href="{{ site.links.steam }}">Steam</a></li>
         <li><a href="{{ site.links.play }}">Google Play</a></li>
         <li><a href="{{ site.links.youtube }}">YouTube</a></li>
-        <li><a href="mailto:{{ site.email }}">{{ site.email }}</a></li>
+        <li><a href="mailto:{{ site.email }}">{{ site.email | replace: "@", "<wbr>@" }}</a></li>
       </ul>
     </div>
     <nav aria-label="{{ t.footer.legal }}">

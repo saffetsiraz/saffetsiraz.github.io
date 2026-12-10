@@ -5,7 +5,7 @@ en:
   locale: en_US
   other: "Türkçe"
   skip: "Skip to content"
-  menu: "Open menu"
+  menu: "Menu"
   close: "Close"
   nav:
     label: "Main"
@@ -122,7 +122,7 @@ tr:
   locale: tr_TR
   other: "English"
   skip: "İçeriğe geç"
-  menu: "Menüyü aç"
+  menu: "Menü"
   close: "Kapat"
   nav:
     label: "Ana menü"
@@ -135,11 +135,11 @@ tr:
     home_title: "Lucuxis · PC ve mobil için bağımsız oyunlar"
     home_description: "Lucuxis, Türkiye'den tek kişilik bağımsız bir oyun geliştiricisi: Steam'de PC için huzurlu sürüş oyunları, Google Play'de Android için renkli bulmaca oyunları."
   hero:
-    kicker: "Lucuxis · PC ve mobil oyunlar"
+    kicker: "<span lang='en'>Lucuxis</span> · PC ve mobil oyunlar"
     line1: "Kontağı çevir."
     line2: "Yol senin."
     text: "Türkiye'den tek kişilik bir geliştiriciyim. PC için huzurlu sürüş oyunları, telefonun için renkli bulmaca oyunları yapıyorum."
-    play: "No Hesitation'ı oyna"
+    play: "<span lang='en'>No Hesitation</span>'ı oyna"
   platforms:
     pc: "PC · Steam"
     mobile: "Mobil · Google Play"
@@ -147,19 +147,19 @@ tr:
     pc_text: "sürüş, idle ve rahat simülasyonlar"
     mobile_text: "ücretsiz bulmaca oyunları"
   pc:
-    kicker: "Windows · Steam"
+    kicker: "<span lang='en'>Windows · Steam</span>"
     title: "PC oyunları"
     text: "Önce sürüş oyunları, sonra aynı garajdan çıkan küçük yan projeler."
     featured: "Şimdi yolda"
     also: "Garajdan diğerleri"
     also_text: "Her şeyin tekerleği yok"
   mobile:
-    kicker: "Android · Google Play"
+    kicker: "<span lang='en'>Android · Google Play</span>"
     title: "Cebindeki eğlence"
     text: "Kısa bir mola ya da uzun bir oturum için, internetli ya da internetsiz oynayabileceğin ücretsiz bulmaca oyunları."
   about:
     kicker: "Hakkında"
-    title: "Merhaba, ben Lucuxis"
+    title: "Merhaba, ben <span lang='en'>Lucuxis</span>"
     text:
       - "Türkiye'den tek kişilik bir geliştiriciyim. Zamanımın çoğu PC için araba ve sürüş oyunlarına gidiyor: uzun otoyollar, canlı trafik ve direksiyon başında olmanın basit keyfi. No Hesitation yola çıkan ilk oyun."
       - "Büyük projelerin arasında daha küçük işler de yapıyorum: Steam'de idle ve simülasyon oyunları, Android için renkli bulmaca oyunları. Buradaki her oyunu tek bir kişi tasarladı, geliştirdi ve yayınladı."
@@ -197,8 +197,8 @@ tr:
     screenshot: "ekran görüntüsü"
     details: "Detaylar"
     platform: "Platform"
-    platform_pc: "Windows · Steam"
-    platform_mobile: "Android · Google Play"
+    platform_pc: "<span lang='en'>Windows · Steam</span>"
+    platform_mobile: "<span lang='en'>Android · Google Play</span>"
     release: "Çıkış tarihi"
     genre: "Tür"
     modes: "Modlar"

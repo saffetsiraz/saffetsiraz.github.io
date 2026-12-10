@@ -141,7 +141,7 @@ layout: default
         <div><dt>{{ t.about.team }}</dt><dd>{{ t.about.team_value }}</dd></div>
         <div><dt>{{ t.about.platforms }}</dt><dd>{{ t.about.platforms_value }}</dd></div>
         <div><dt>{{ t.about.games }}</dt><dd>{{ site.data.games.size }}</dd></div>
-        <div><dt>{{ t.about.contact }}</dt><dd><a href="mailto:{{ site.email }}">{{ site.email }}</a></dd></div>
+        <div><dt>{{ t.about.contact }}</dt><dd><a href="mailto:{{ site.email }}">{{ site.email | replace: "@", "<wbr>@" }}</a></dd></div>
       </dl>
     </aside>
   </div>
